@@ -1,282 +1,372 @@
-# Nx Angular Repository
+# Angular Monorepo Skeleton
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A modern Angular monorepo skeleton built with Nx, Analog.js, and Vite. This project serves as a template for new Angular applications with a scalable architecture.
 
-✨ A repository showcasing key [Nx](https://nx.dev) features for Angular monorepos ✨
+## 🏗️ Project Structure
 
-## 📦 Project Overview
+This monorepo contains the following projects:
 
-This repository demonstrates a production-ready Angular monorepo with:
+- **`app`** - Main Angular application (Analog.js)
+- **`ui`** - Shared UI component library
+- **`api`** - API library/utilities
 
-- **2 Applications**
+## 📋 Prerequisites
 
-  - `shop` - Angular e-commerce application with product listings and detail views
-  - `api` - Backend API with Docker support serving product data
+Before you begin, ensure you have the following installed:
 
-- **6 Libraries**
+- **Node.js** (v18.x or higher recommended)
+- **npm** (v9.x or higher) - comes with Node.js
+- **Git** - for version control
 
-  - `@org/feature-products` - Product listing feature (Angular)
-  - `@org/feature-product-detail` - Product detail feature (Angular)
-  - `@org/data` - Data access layer for shop features
-  - `@org/shared-ui` - Shared UI components
-  - `@org/models` - Shared data models
-  - `@org/products` - API product service library
-
-- **E2E Testing**
-  - `shop-e2e` - Playwright tests for the shop application
-
-## 🚀 Quick Start
+### Verify Installation
 
 ```bash
-# Clone the repository
-git clone <your-fork-url>
-cd <your-repository-name>
+node --version  # Should be v18.x or higher
+npm --version   # Should be v9.x or higher
+git --version
+```
 
-# Install dependencies
-# (Note: You may need --legacy-peer-deps)
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd angular-setup
+```
+
+### 2. Install Dependencies
+
+Install all project dependencies using npm:
+
+```bash
 npm install
+```
 
-# Serve the Angular shop application (this will simultaneously serve the API backend)
-npx nx serve shop
+This will install all dependencies for the entire monorepo, including:
+- Angular 21.x
+- Analog.js 2.x
+- Nx 22.x
+- Vite 7.x
+- And other required packages
 
-# ...or you can serve the API separately
-npx nx serve api
+### 3. Verify Installation
 
-# Build all projects
-npx nx run-many -t build
+After installation, verify that Nx is working correctly:
 
-# Run tests
-npx nx run-many -t test
+```bash
+npx nx --version
+```
+
+You should see the Nx version (22.3.3).
+
+## 🎯 Available Commands
+
+This project uses Nx to manage tasks. All commands should be run through `nx` or `npx nx`.
+
+### Development
+
+#### Start Development Server
+
+Start the development server with hot module replacement (HMR):
+
+```bash
+npx nx serve app
+```
+
+The application will be available at `http://localhost:4200`
+
+#### Start Development Server (Alternative)
+
+You can also use the `dev` target:
+
+```bash
+npx nx dev app
+```
+
+### Building
+
+#### Build for Production
+
+Build the application for production:
+
+```bash
+npx nx build app
+```
+
+The output will be in `dist/apps/app/client/`
+
+#### Build for Development
+
+Build with development configuration:
+
+```bash
+npx nx build app --configuration=development
+```
+
+### Testing
+
+#### Run Unit Tests
+
+Run unit tests for a specific project:
+
+```bash
+# Test the app
+npx nx test app
+
+# Test the UI library
+npx nx test ui
+
+# Test the API library
+npx nx test api
+```
+
+#### Run All Tests
+
+Run tests for all projects:
+
+```bash
+npx nx run-many --target=test --all
+```
+
+#### Run Tests in Watch Mode
+
+```bash
+npx nx test app --watch
+```
+
+### Linting
+
+#### Lint a Project
+
+```bash
+# Lint the app
+npx nx lint app
 
 # Lint all projects
-npx nx run-many -t lint
+npx nx run-many --target=lint --all
+```
 
-# Run e2e tests
-npx nx e2e shop-e2e
+### Type Checking
 
-# Run tasks in parallel
+#### Type Check a Project
 
-npx nx run-many -t lint test build e2e --parallel=3
+```bash
+npx nx typecheck app
+```
 
-# Visualize the project graph
+### Preview Production Build
+
+Preview the production build locally:
+
+```bash
+# First build the app
+npx nx build app
+
+# Then serve the static files
+npx nx serve-static app
+```
+
+### Other Useful Commands
+
+#### View Project Graph
+
+Visualize the project dependencies:
+
+```bash
 npx nx graph
 ```
 
-## ⭐ Featured Nx Capabilities
+#### Run Affected Commands
 
-This repository showcases several powerful Nx features:
-
-### 1. 🔒 Module Boundaries
-
-Enforces architectural constraints using tags. Each project has specific dependencies it can use:
-
-- `scope:shared` - Can be used by all projects
-- `scope:shop` - Shop-specific libraries
-- `scope:api` - API-specific libraries
-- `type:feature` - Feature libraries
-- `type:data` - Data access libraries
-- `type:ui` - UI component libraries
-
-**Try it out:**
+Run commands only for projects affected by your changes:
 
 ```bash
-# See the current project graph and boundaries
-npx nx graph
+# Test affected projects
+npx nx affected --target=test
 
-# View a specific project's details
-npx nx show project shop --web
+# Build affected projects
+npx nx affected --target=build
+
+# Lint affected projects
+npx nx affected --target=lint
 ```
 
-[Learn more about module boundaries →](https://nx.dev/features/enforce-module-boundaries)
+#### Clear Nx Cache
 
-### 2. 🐳 Docker Integration
-
-The API project includes Docker support with automated targets and release management:
+If you encounter caching issues:
 
 ```bash
-# Build Docker image
-npx nx docker:build api
-
-# Run Docker container
-npx nx docker:run api
-
-# Release with automatic Docker image versioning
-npx nx release
+npx nx reset
 ```
-
-**Nx Release for Docker:** The repository is configured to use Nx Release for managing Docker image versioning and publishing. When running `nx release`, Docker images for the API project are automatically versioned and published based on the release configuration in `nx.json`. This integrates seamlessly with semantic versioning and changelog generation.
-
-[Learn more about Docker integration →](https://nx.dev/recipes/nx-release/release-docker-images)
-
-### 3. 🎭 Playwright E2E Testing
-
-End-to-end testing with Playwright is pre-configured:
-
-```bash
-# Run e2e tests
-npx nx e2e shop-e2e
-
-# Run e2e tests in CI mode
-npx nx e2e-ci shop-e2e
-```
-
-[Learn more about E2E testing →](https://nx.dev/technologies/test-tools/playwright/introduction#e2e-testing)
-
-### 4. ⚡ Vitest for Unit Testing
-
-Fast unit testing with Vite for Angular libraries:
-
-```bash
-# Test a specific library
-npx nx test data
-
-# Test all projects
-npx nx run-many -t test
-```
-
-[Learn more about Vite testing →](https://nx.dev/recipes/vite)
-
-### 5. 🔧 Self-Healing CI
-
-The CI pipeline includes `nx fix-ci` which automatically identifies and suggests fixes for common issues:
-
-```bash
-# In CI, this command provides automated fixes
-npx nx fix-ci
-```
-
-This feature helps maintain a healthy CI pipeline by automatically detecting and suggesting solutions for:
-
-- Missing dependencies
-- Incorrect task configurations
-- Cache invalidation issues
-- Common build failures
-
-[Learn more about self-healing CI →](https://nx.dev/ci/features/self-healing-ci)
 
 ## 📁 Project Structure
 
 ```
+angular-setup/
 ├── apps/
-│   ├── shop/           [scope:shop]    - Angular e-commerce app
-│   ├── shop-e2e/                       - E2E tests for shop
-│   └── api/            [scope:api]     - Backend API with Docker
-├── libs/
-│   ├── shop/
-│   │   ├── feature-products/        [scope:shop,type:feature] - Product listing
-│   │   ├── feature-product-detail/  [scope:shop,type:feature] - Product details
-│   │   ├── data/                    [scope:shop,type:data]    - Data access
-│   │   └── shared-ui/               [scope:shop,type:ui]      - UI components
-│   ├── api/
-│   │   └── products/    [scope:api]    - Product service
-│   └── shared/
-│       └── models/      [scope:shared,type:data] - Shared models
-├── nx.json             - Nx configuration
-├── tsconfig.json       - TypeScript configuration
-└── eslint.config.mjs   - ESLint with module boundary rules
+│   ├── app/          # Main Angular application
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   │   ├── pages/      # Page components
+│   │   │   │   ├── components/      # Common components
+│   │   │   │   ├── app.config.ts
+│   │   │   │   └── app.routes.ts
+│   │   │   └── main.ts
+│   │   └── vite.config.ts
+│   ├── api/          # API library
+│   └── ui/           # UI component library
+├── dist/             # Build output directory
+├── node_modules/     # Dependencies
+├── nx.json           # Nx workspace configuration
+├── package.json      # Project dependencies and scripts
+└── tsconfig.base.json # Base TypeScript configuration
 ```
 
-## 🏷️ Understanding Tags
+## 🛠️ Technology Stack
 
-This repository uses tags to enforce module boundaries:
+- **Framework**: Angular 21.x
+- **Meta-framework**: Analog.js 2.x
+- **Build Tool**: Vite 7.x
+- **Monorepo Tool**: Nx 22.x
+- **Testing**: Vitest 4.x
+- **Styling**: Tailwind CSS 4.x
+- **i18n**: Transloco
+- **Language**: TypeScript 5.x
 
-| Project            | Tags                         | Can Import From              |
-| ------------------ | ---------------------------- | ---------------------------- |
-| `shop`             | `scope:shop`                 | `scope:shop`, `scope:shared` |
-| `api`              | `scope:api`                  | `scope:api`, `scope:shared`  |
-| `feature-products` | `scope:shop`, `type:feature` | `scope:shop`, `scope:shared` |
-| `data`             | `scope:shop`, `type:data`    | `scope:shared`               |
-| `models`           | `scope:shared`, `type:data`  | Nothing (base library)       |
+## 🔧 Development Workflow
 
-## 📚 Useful Commands
+1. **Start Development**: Run `npx nx serve app` to start the dev server
+2. **Make Changes**: Edit files in `apps/app/src/`
+3. **Test Changes**: The dev server will automatically reload
+4. **Run Tests**: Use `npx nx test app` to verify your changes
+5. **Lint Code**: Use `npx nx lint app` to check code quality
+6. **Build**: Use `npx nx build app` before committing
+
+## 📝 Guidelines
+
+### Renaming the Project
+
+After cloning this skeleton project, you should rename it to match your new project. Follow these steps:
+
+#### 1. Update Package Name
+
+Update the package name in the root `package.json`:
+
+```json
+{
+  "name": "@your-project-name",
+  ...
+}
+```
+
+Replace `@angular-setup` with your desired package name (e.g., `@my-company/my-app`).
+
+#### 2. Rename the Workspace Directory (Optional)
+
+If you want to rename the root directory:
 
 ```bash
-# Project exploration
-npx nx graph                                    # Interactive dependency graph
-npx nx list                                     # List installed plugins
-npx nx show project shop --web                 # View project details
-
-# Development
-npx nx serve shop                              # Serve Angular app
-npx nx serve api                               # Serve backend API
-npx nx build shop                              # Build Angular app
-npx nx test data                               # Test a specific library
-npx nx lint feature-products                   # Lint a specific library
-
-# Running multiple tasks
-npx nx run-many -t build                       # Build all projects
-npx nx run-many -t test --parallel=3          # Test in parallel
-npx nx run-many -t lint test build            # Run multiple targets
-
-# Affected commands (great for CI)
-npx nx affected -t build                       # Build only affected projects
-npx nx affected -t test                        # Test only affected projects
-
-# Docker operations
-npx nx docker:build api                        # Build Docker image
-npx nx docker:run api                          # Run Docker container
+# After cloning
+mv angular-setup your-project-name
+cd your-project-name
 ```
 
-## 🎯 Adding New Features
+#### 3. Update Project Names (Optional)
 
-### Generate a new Angular application:
+If you want to rename the `app` project to something else (e.g., `web`, `frontend`, `client`):
+
+1. **Rename the project directory:**
+   ```bash
+   mv apps/app apps/your-app-name
+   ```
+
+2. **Update `apps/your-app-name/project.json`:**
+   - Change the `"name"` field to your new project name
+   - Update the `"prefix"` field if desired (currently `"app"`)
+   - Update any paths that reference `apps/app` to `apps/your-app-name`
+
+3. **Update `nx.json`** (if there are any project-specific references)
+
+4. **Update import paths** in TypeScript files that reference the project
+
+5. **Update this README** to reflect your project structure
+
+#### 4. Update Documentation
+
+- Update this README.md with your project-specific information
+- Replace `<repository-url>` with your actual repository URL
+- Update project descriptions and structure as needed
+- Update any references to `angular-setup` or `app` in documentation
+
+#### 5. Verify Changes
+
+After renaming, verify everything works:
 
 ```bash
-npx nx g @nx/angular:app my-app
+# Verify Nx can find your projects
+npx nx show projects
+
+# Test that the build still works
+npx nx build your-app-name  # or 'app' if you kept the name
+
+# Run tests
+npx nx test your-app-name
 ```
 
-### Generate a new Angular library:
+#### Quick Reference: Files to Check
+
+- `package.json` - Package name
+- `apps/*/project.json` - Project names and paths
+- `nx.json` - Project references (if any)
+- `README.md` - Documentation
+- `tsconfig.base.json` - Path mappings (if you renamed projects)
+- Any configuration files that reference project names
+
+## 📝 Notes
+
+- This is a skeleton project meant to be cloned for new projects
+- All tasks should be run through Nx (`npx nx`) rather than directly
+- The project uses Nx caching for faster builds and tests
+- Hot Module Replacement (HMR) is enabled in development mode
+
+## 🐛 Troubleshooting
+
+### Issues with Dependencies
+
+If you encounter dependency issues:
 
 ```bash
-npx nx g @nx/angular:lib my-lib
+# Remove node_modules and package-lock.json
+rm -rf node_modules package-lock.json
+
+# Reinstall dependencies
+npm install
 ```
 
-### Generate a new Angular component:
+### Nx Cache Issues
+
+If builds or tests seem stale:
 
 ```bash
-npx nx g @nx/angular:component my-component --project=my-lib
+npx nx reset
 ```
 
-### Generate a new API library:
+### Port Already in Use
+
+If port 4200 is already in use, you can specify a different port:
 
 ```bash
-npx nx g @nx/node:lib my-api-lib
+npx nx serve app --port=4201
 ```
 
-You can use `npx nx list` to see all available plugins and `npx nx list <plugin-name>` to see all generators for a specific plugin.
-
-## Nx Cloud
-
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## 🔗 Learn More
+## 📚 Additional Resources
 
 - [Nx Documentation](https://nx.dev)
-- [Angular Monorepo Tutorial](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial)
-- [Module Boundaries](https://nx.dev/features/enforce-module-boundaries)
-- [Docker Integration](https://nx.dev/recipes/nx-release/release-docker-images)
-- [Playwright Testing](https://nx.dev/technologies/test-tools/playwright/introduction#e2e-testing)
-- [Vite with Angular](https://nx.dev/recipes/vite)
-- [Nx Cloud](https://nx.dev/ci/intro/why-nx-cloud)
-- [Releasing Packages](https://nx.dev/features/manage-releases)
+- [Angular Documentation](https://angular.dev)
+- [Analog.js Documentation](https://analogjs.org)
+- [Vite Documentation](https://vitejs.dev)
 
-## 💬 Community
+## 📄 License
 
-Join the Nx community:
-
-- [Discord](https://go.nx.dev/community)
-- [X (Twitter)](https://twitter.com/nxdevtools)
-- [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [YouTube](https://www.youtube.com/@nxdevtools)
-- [Blog](https://nx.dev/blog)
+MIT
