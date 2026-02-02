@@ -2,8 +2,16 @@
   "name": "@angular-setup",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "prepare": "husky"
+  },
   "private": true,
+  "lint-staged": {
+    "*.{ts,html,css,scss,json,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  },
   "dependencies": {
     "@analogjs/content": "^2.2.1",
     "@analogjs/router": "^2.2.1",
@@ -79,6 +87,8 @@
     "typescript-eslint": "^8.40.0",
     "vite": "^7.0.0",
     "vite-tsconfig-paths": "^4.2.0",
-    "vitest": "4.0.9"
+    "vitest": "4.0.9",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3"
   }
 }
