@@ -2,6 +2,7 @@ import {
   ApplicationConfig,
   isDevMode,
   provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { appRoutes } from '@app/app.routes';
@@ -34,6 +35,7 @@ export const appConfig: ApplicationConfig = {
     loader: TranslocoHttpLoader,
   }),
   provideTranslocoLocale(),
+  provideZoneChangeDetection(),
 
 ],
 };
