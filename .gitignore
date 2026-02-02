@@ -1,3 +1,6 @@
+# Nx
+.nx/
+
 # Angular specific
 /dist/
 /out-tsc/
