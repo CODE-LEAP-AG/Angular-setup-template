@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+# Validate conventional commit message: type(scope): description
+# Types: chore, fix, feat, docs, style, refactor, perf, test, ci, build
+
+commit_msg_file="$1"
+first_line=$(head -1 "$commit_msg_file")
+
+# Allow merge commits
+if echo "$first_line" | grep -qE '^Merge (branch|pull request)'; then
+  exit 0
+fi
+
+# Pattern: type(optional-scope): description
+# Allow types: chore, fix, feat, docs, style, refactor, perf, test, ci, build
+if ! echo "$first_line" | grep -qE '^(chore|fix|feat|docs|style|refactor|perf|test|ci|build)(\([a-zA-Z0-9_-]+\))?!?: .+'; then
+  echo "❌ Invalid commit message."
+  echo ""
+  echo "Use conventional commits, e.g.:"
+  echo "  chore: update dependencies"
+  echo "  fix: resolve login redirect"
+  echo "  feat(app): add dashboard"
+  echo ""
+  echo "Allowed types: chore, fix, feat, docs, style, refactor, perf, test, ci, build"
+  exit 1
+fi

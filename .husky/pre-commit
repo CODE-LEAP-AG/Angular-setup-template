@@ -1,5 +1,4 @@
 echo "Running dependency security checks..."
-cd frontend
 # Run npm audit (log only, don't fail commit)
 pnpm audit --audit-level=high  || echo "⚠️  Security vulnerabilities found. Please fix them."
 
