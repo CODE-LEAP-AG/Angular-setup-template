@@ -1,3 +1,5 @@
+#!/usr/bin/env sh
+
 echo "Running dependency security checks..."
 # Run npm audit (log only, don't fail commit)
 pnpm audit --audit-level=high  || echo "⚠️  Security vulnerabilities found. Please fix them."
@@ -7,7 +9,13 @@ if git diff --cached --name-only | xargs git ls-files --stage | grep 160000; the
   echo "❌ ERROR: Submodules are not allowed in this repository!"
   exit 1
 fi
-# lint
+
+echo "🧪 Running tests with coverage (min 80%)..."
+pnpm nx run-many -t test -- --coverage --run
+if [ $? -ne 0 ]; then
+  echo "❌ Commit blocked: tests failed or coverage is below 80%. Fix the issues above and try again."
+  exit 1
+fi
+
 echo "🔍 Linting..."
-#!/usr/bin/env sh
 npx lint-staged

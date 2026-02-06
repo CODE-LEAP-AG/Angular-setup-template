@@ -32,7 +32,7 @@ git --version
 
 ```bash
 git clone <repository-url>
-cd angular-setup
+cd angular-setup-template
 ```
 
 ### 2. Install Dependencies
@@ -203,7 +203,7 @@ npx nx reset
 ## 📁 Project Structure
 
 ```
-angular-setup/
+angular-setup-template/
 ├── apps/
 │   ├── app/          # Main Angular application
 │   │   ├── src/
@@ -260,7 +260,7 @@ Update the package name in the root `package.json`:
 }
 ```
 
-Replace `@angular-setup` with your desired package name (e.g., `@my-company/my-app`).
+Replace `@angular-setup-template` with your desired package name (e.g., `@my-company/my-app`).
 
 #### 2. Rename the Workspace Directory (Optional)
 
@@ -268,7 +268,7 @@ If you want to rename the root directory:
 
 ```bash
 # After cloning
-mv angular-setup your-project-name
+mv angular-setup-template your-project-name
 cd your-project-name
 ```
 
