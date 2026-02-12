@@ -11,7 +11,9 @@ describe('Environment', () => {
 
   it('should allow overriding with provideEnvironment', () => {
     TestBed.configureTestingModule({
-      providers: [provideEnvironment(() => ({ tokenKey: 'custom-key' }))],
+      providers: [
+        provideEnvironment(() => ({ tokenKey: 'custom-key', apiPath: '' })),
+      ],
     });
     const env = TestBed.runInInjectionContext(() => injectEnvironment());
     expect(env.tokenKey).toBe('custom-key');

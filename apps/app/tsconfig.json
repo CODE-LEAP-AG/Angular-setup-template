@@ -13,6 +13,7 @@
     "module": "preserve",
     "paths": {
       "@auth": ["apps/auth/src/index.ts"],
+      "@auth/testing": ["apps/auth/src/lib/testing/index.ts"],
       "@ui": ["apps/ui/src/index.ts"],
       "@ui/testing": ["apps/ui/src/lib/testing/index.ts"],
       "@api": ["apps/api/src/index.ts"],

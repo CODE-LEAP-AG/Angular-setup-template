@@ -3,13 +3,11 @@ import { appConfig } from './app/app.config';
 import { App } from './app/app';
 
 const bootstrap = async () => {
-    try {
-        await bootstrapApplication(App, appConfig);
-        
-    } catch (error) {
-        console.error(error);
-    }
-  
+  try {
+    await bootstrapApplication(App, appConfig);
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 bootstrap();
