@@ -7,8 +7,6 @@ import {
 
 import { authInterceptor } from './auth-interceptor';
 import { provideEnvironment } from '@app/inject-tokens/environment';
-import { inject } from '@angular/core';
-import { provideAuth } from '@auth';
 import { firstValueFrom, of } from 'rxjs';
 import { MockAuth, provideMockAuth } from '@auth/testing';
 
