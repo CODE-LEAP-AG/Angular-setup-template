@@ -2,6 +2,7 @@
   "name": "@angular-setup",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "pnpm@10.27.0",
   "scripts": {
     "prepare": "husky"
   },

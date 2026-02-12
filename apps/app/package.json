@@ -1,7 +1,0 @@
-{
-  "type": "module",
-  "devDependencies": {
-    "@analogjs/storybook-angular": "^2.2.3",
-    "@storybook/addon-docs": "^10.2.8"
-  }
-}
