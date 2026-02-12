@@ -2,371 +2,245 @@
 
 A modern Angular monorepo skeleton built with Nx, Analog.js, and Vite. This project serves as a template for new Angular applications with a scalable architecture.
 
-## 🏗️ Project Structure
+## Project Structure
 
 This monorepo contains the following projects:
 
-- **`app`** - Main Angular application (Analog.js)
-- **`ui`** - Shared UI component library
-- **`api`** - API library/utilities
+| Project | Type | Description |
+|---------|------|-------------|
+| **`app`** | Application | Main Angular application powered by Analog.js |
+| **`auth`** | Library | Shared authentication library (guards, tokens, models, testing utilities) |
+| **`api`** | Library | Reusable API component library |
+| **`ui`** | Library | Shared UI component library with Storybook documentation |
 
-## 📋 Prerequisites
+## Prerequisites
 
-Before you begin, ensure you have the following installed:
-
-- **Node.js** (v18.x or higher recommended)
-- **npm** (v9.x or higher) - comes with Node.js
-- **Git** - for version control
-
-### Verify Installation
+- **Node.js** v18.x or higher
+- **pnpm** (package manager)
+- **Git**
 
 ```bash
-node --version  # Should be v18.x or higher
-npm --version   # Should be v9.x or higher
+node --version   # v18.x or higher
+pnpm --version
 git --version
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
-### 1. Clone the Repository
+### 1. Clone & Install
 
 ```bash
 git clone <repository-url>
 cd angular-setup
+pnpm install
 ```
 
-### 2. Install Dependencies
-
-Install all project dependencies using npm:
+### 2. Verify Installation
 
 ```bash
-npm install
+npx nx --version  # Should output 22.5.0
 ```
 
-This will install all dependencies for the entire monorepo, including:
-- Angular 21.x
-- Analog.js 2.x
-- Nx 22.x
-- Vite 7.x
-- And other required packages
-
-### 3. Verify Installation
-
-After installation, verify that Nx is working correctly:
-
-```bash
-npx nx --version
-```
-
-You should see the Nx version (22.3.3).
-
-## 🎯 Available Commands
-
-This project uses Nx to manage tasks. All commands should be run through `nx` or `npx nx`.
-
-### Development
-
-#### Start Development Server
-
-Start the development server with hot module replacement (HMR):
+### 3. Start Development
 
 ```bash
 npx nx serve app
 ```
 
-The application will be available at `http://localhost:4200`
+The application will be available at `http://localhost:4200`.
 
-#### Start Development Server (Alternative)
+## Available Commands
 
-You can also use the `dev` target:
+### Development
 
 ```bash
-npx nx dev app
+npx nx serve app              # Start dev server with HMR (port 4200)
+npx nx dev app                # Alternative dev server command
 ```
 
 ### Building
 
-#### Build for Production
-
-Build the application for production:
-
 ```bash
-npx nx build app
+npx nx build app                              # Production build
+npx nx build app --configuration=development  # Development build
 ```
 
-The output will be in `dist/apps/app/client/`
-
-#### Build for Development
-
-Build with development configuration:
-
-```bash
-npx nx build app --configuration=development
-```
+Output: `dist/apps/app/client/`
 
 ### Testing
 
-#### Run Unit Tests
-
-Run unit tests for a specific project:
-
 ```bash
-# Test the app
-npx nx test app
+npx nx test app               # Test the main app
+npx nx test auth              # Test the auth library
+npx nx test api               # Test the API library
+npx nx test ui                # Test the UI library
 
-# Test the UI library
-npx nx test ui
-
-# Test the API library
-npx nx test api
-```
-
-#### Run All Tests
-
-Run tests for all projects:
-
-```bash
-npx nx run-many --target=test --all
-```
-
-#### Run Tests in Watch Mode
-
-```bash
-npx nx test app --watch
+npx nx run-many --target=test --all   # Test all projects
+npx nx test app --watch               # Watch mode
 ```
 
 ### Linting
 
-#### Lint a Project
+```bash
+npx nx lint app                        # Lint a specific project
+npx nx run-many --target=lint --all    # Lint all projects
+```
+
+### Storybook (UI Library)
 
 ```bash
-# Lint the app
-npx nx lint app
-
-# Lint all projects
-npx nx run-many --target=lint --all
+npx nx storybook ui            # Start Storybook dev server (port 4400)
+npx nx build-storybook ui     # Build Storybook for production
+npx nx test-storybook ui      # Run Storybook interaction tests
+npx nx static-storybook ui    # Serve built Storybook as static files
 ```
 
 ### Type Checking
-
-#### Type Check a Project
 
 ```bash
 npx nx typecheck app
 ```
 
-### Preview Production Build
-
-Preview the production build locally:
+### Workspace
 
 ```bash
-# First build the app
-npx nx build app
-
-# Then serve the static files
-npx nx serve-static app
+npx nx graph                      # Visualize project dependencies
+npx nx affected --target=test     # Test only affected projects
+npx nx affected --target=build    # Build only affected projects
+npx nx affected --target=lint     # Lint only affected projects
+npx nx reset                      # Clear Nx cache
 ```
 
-### Other Useful Commands
-
-#### View Project Graph
-
-Visualize the project dependencies:
-
-```bash
-npx nx graph
-```
-
-#### Run Affected Commands
-
-Run commands only for projects affected by your changes:
-
-```bash
-# Test affected projects
-npx nx affected --target=test
-
-# Build affected projects
-npx nx affected --target=build
-
-# Lint affected projects
-npx nx affected --target=lint
-```
-
-#### Clear Nx Cache
-
-If you encounter caching issues:
-
-```bash
-npx nx reset
-```
-
-## 📁 Project Structure
+## Project Layout
 
 ```
 angular-setup/
 ├── apps/
-│   ├── app/          # Main Angular application
+│   ├── app/                 # Main Angular application
 │   │   ├── src/
 │   │   │   ├── app/
-│   │   │   │   ├── pages/      # Page components
-│   │   │   │   ├── components/      # Common components
-│   │   │   │   ├── app.config.ts
-│   │   │   │   └── app.routes.ts
+│   │   │   │   ├── pages/          # Route pages (home, login, error, not-found)
+│   │   │   │   ├── services/       # App services (auth, logging)
+│   │   │   │   ├── interceptors/   # HTTP interceptors (auth, error)
+│   │   │   │   ├── inject-tokens/  # DI tokens (environment, log)
+│   │   │   │   ├── app.config.ts   # Application providers
+│   │   │   │   ├── app.routes.ts   # Route definitions
+│   │   │   │   └── app.ts          # Root component
 │   │   │   └── main.ts
 │   │   └── vite.config.ts
-│   ├── api/          # API library
-│   └── ui/           # UI component library
-├── dist/             # Build output directory
-├── node_modules/     # Dependencies
-├── nx.json           # Nx workspace configuration
-├── package.json      # Project dependencies and scripts
-└── tsconfig.base.json # Base TypeScript configuration
+│   │
+│   ├── auth/                # Authentication library
+│   │   └── src/lib/
+│   │       ├── guards/             # Route guards (authGuard)
+│   │       ├── models/             # Auth interfaces
+│   │       ├── inject-tokens/      # Auth DI tokens
+│   │       └── testing/            # Mock auth for tests
+│   │
+│   ├── api/                 # API component library
+│   │   └── src/lib/api/
+│   │
+│   └── ui/                  # Shared UI component library
+│       ├── src/lib/
+│       │   ├── ui/                 # UI components
+│       │   └── testing/            # Testing utilities (Transloco helpers)
+│       └── .storybook/             # Storybook configuration
+│
+├── nx.json                  # Nx workspace configuration
+├── package.json             # Dependencies and scripts
+├── tsconfig.base.json       # Base TypeScript configuration
+├── vitest.workspace.ts      # Vitest workspace configuration
+├── eslint.config.mjs        # ESLint flat configuration
+├── .prettierrc              # Prettier configuration
+└── .editorconfig            # Editor settings
 ```
 
-## 🛠️ Technology Stack
+## Path Aliases
 
-- **Framework**: Angular 21.x
-- **Meta-framework**: Analog.js 2.x
-- **Build Tool**: Vite 7.x
-- **Monorepo Tool**: Nx 22.x
-- **Testing**: Vitest 4.x
-- **Styling**: Tailwind CSS 4.x
-- **i18n**: Transloco
-- **Language**: TypeScript 5.x
+Defined in `tsconfig.base.json`:
 
-## 🔧 Development Workflow
+| Alias | Path |
+|-------|------|
+| `@auth` | `apps/auth/src/index.ts` |
+| `@auth/testing` | `apps/auth/src/lib/testing/index.ts` |
+| `@ui` | `apps/ui/src/index.ts` |
+| `@ui/testing` | `apps/ui/src/lib/testing/index.ts` |
+| `@api` | `apps/api/src/index.ts` |
 
-1. **Start Development**: Run `npx nx serve app` to start the dev server
-2. **Make Changes**: Edit files in `apps/app/src/`
-3. **Test Changes**: The dev server will automatically reload
-4. **Run Tests**: Use `npx nx test app` to verify your changes
-5. **Lint Code**: Use `npx nx lint app` to check code quality
-6. **Build**: Use `npx nx build app` before committing
+## Module Boundaries
 
-## 📝 Guidelines
+Enforced via ESLint and Nx tags:
 
-### Renaming the Project
+| Scope | Can Depend On |
+|-------|---------------|
+| `scope:app` | `scope:shared` |
+| `scope:app` | `scope:api` |
+| `scope:shared` | `scope:shared` |
+| `scope:api` | `scope:shared` |
+| `scope:api` | `scope:api` |
 
-After cloning this skeleton project, you should rename it to match your new project. Follow these steps:
+## Technology Stack
 
-#### 1. Update Package Name
+| Category | Technology |
+|----------|-----------|
+| Framework | Angular 21.x |
+| Meta-framework | Analog.js 2.x |
+| Build Tool | Vite 7.x |
+| Monorepo | Nx 22.x |
+| Testing | Vitest 4.x, Spectator |
+| Styling | Tailwind CSS 4.x |
+| UI Primitives | ng-primitives |
+| i18n | Transloco |
+| Language | TypeScript 5.x |
+| Storybook | Storybook 10.x |
+| Code Quality | ESLint, Prettier, Husky, lint-staged |
 
-Update the package name in the root `package.json`:
+## Development Workflow
 
-```json
-{
-  "name": "@your-project-name",
-  ...
-}
-```
+1. Start the dev server: `npx nx serve app`
+2. Make changes in the relevant `apps/` project
+3. The dev server reloads automatically via HMR
+4. Run tests: `npx nx test <project>`
+5. Lint code: `npx nx lint <project>`
+6. Build: `npx nx build app`
 
-Replace `@angular-setup` with your desired package name (e.g., `@my-company/my-app`).
+Pre-commit hooks automatically run ESLint and Prettier on staged files.
 
-#### 2. Rename the Workspace Directory (Optional)
+## Renaming the Project
 
-If you want to rename the root directory:
+After cloning this skeleton for a new project:
 
+1. Update `name` in `package.json`
+2. Optionally rename the root directory
+3. Update project names in `apps/*/project.json`
+4. Update path aliases in `tsconfig.base.json`
+5. Verify with `npx nx show projects` and `npx nx build app`
+
+## Troubleshooting
+
+**Dependency issues:**
 ```bash
-# After cloning
-mv angular-setup your-project-name
-cd your-project-name
+rm -rf node_modules pnpm-lock.yaml
+pnpm install
 ```
 
-#### 3. Update Project Names (Optional)
-
-If you want to rename the `app` project to something else (e.g., `web`, `frontend`, `client`):
-
-1. **Rename the project directory:**
-   ```bash
-   mv apps/app apps/your-app-name
-   ```
-
-2. **Update `apps/your-app-name/project.json`:**
-   - Change the `"name"` field to your new project name
-   - Update the `"prefix"` field if desired (currently `"app"`)
-   - Update any paths that reference `apps/app` to `apps/your-app-name`
-
-3. **Update `nx.json`** (if there are any project-specific references)
-
-4. **Update import paths** in TypeScript files that reference the project
-
-5. **Update this README** to reflect your project structure
-
-#### 4. Update Documentation
-
-- Update this README.md with your project-specific information
-- Replace `<repository-url>` with your actual repository URL
-- Update project descriptions and structure as needed
-- Update any references to `angular-setup` or `app` in documentation
-
-#### 5. Verify Changes
-
-After renaming, verify everything works:
-
-```bash
-# Verify Nx can find your projects
-npx nx show projects
-
-# Test that the build still works
-npx nx build your-app-name  # or 'app' if you kept the name
-
-# Run tests
-npx nx test your-app-name
-```
-
-#### Quick Reference: Files to Check
-
-- `package.json` - Package name
-- `apps/*/project.json` - Project names and paths
-- `nx.json` - Project references (if any)
-- `README.md` - Documentation
-- `tsconfig.base.json` - Path mappings (if you renamed projects)
-- Any configuration files that reference project names
-
-## 📝 Notes
-
-- This is a skeleton project meant to be cloned for new projects
-- All tasks should be run through Nx (`npx nx`) rather than directly
-- The project uses Nx caching for faster builds and tests
-- Hot Module Replacement (HMR) is enabled in development mode
-
-## 🐛 Troubleshooting
-
-### Issues with Dependencies
-
-If you encounter dependency issues:
-
-```bash
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Reinstall dependencies
-npm install
-```
-
-### Nx Cache Issues
-
-If builds or tests seem stale:
-
+**Stale cache:**
 ```bash
 npx nx reset
 ```
 
-### Port Already in Use
-
-If port 4200 is already in use, you can specify a different port:
-
+**Port in use:**
 ```bash
 npx nx serve app --port=4201
 ```
 
-## 📚 Additional Resources
+## Resources
 
 - [Nx Documentation](https://nx.dev)
 - [Angular Documentation](https://angular.dev)
 - [Analog.js Documentation](https://analogjs.org)
 - [Vite Documentation](https://vitejs.dev)
+- [Storybook Documentation](https://storybook.js.org)
 
-## 📄 License
+## License
 
 MIT

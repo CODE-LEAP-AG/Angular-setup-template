@@ -4,7 +4,7 @@
   "sourceRoot": "apps/api/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": [],
+  "tags": ["scope:api"],
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint"
