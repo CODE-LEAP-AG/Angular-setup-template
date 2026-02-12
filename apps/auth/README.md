@@ -18,9 +18,13 @@ Shared authentication library for the Angular monorepo. Provides guards, models,
 ```typescript
 import { provideAuth } from '@auth';
 import { LocalAuth } from './services/local-auth';
+import { inject } from '@angular/core';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideAuth(LocalAuth)],
+  providers: [
+    LocalAuth,
+    provideAuth(() => inject(LocalAuth))
+  ],
 };
 ```
 
