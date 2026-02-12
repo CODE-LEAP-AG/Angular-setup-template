@@ -1,0 +1,9 @@
+{
+  "title": "Login",
+  "email": "Email",
+  "emailPlaceholder": "you@example.com",
+  "password": "Password",
+  "passwordPlaceholder": "••••••••",
+  "submit": "Sign in",
+  "noAccount": "Don't have an account? Contact your administrator."
+}

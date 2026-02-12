@@ -12,11 +12,12 @@
     "emitDecoratorMetadata": false,
     "module": "preserve",
     "paths": {
+      "@auth": ["apps/auth/src/index.ts"],
       "@ui": ["apps/ui/src/index.ts"],
       "@ui/testing": ["apps/ui/src/lib/testing/index.ts"],
       "@api": ["apps/api/src/index.ts"],
-      "@app/*": ["apps/app/src/app/*"],
-    },
+      "@app/*": ["apps/app/src/app/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -24,7 +25,7 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  
+
   "files": [],
   "include": [],
   "references": [

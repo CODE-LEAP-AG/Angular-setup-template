@@ -24,4 +24,5 @@
     "src/**/*.spec.jsx",
     "src/test-setup.ts"
   ],
+  "files": ["src/main.ts"]
 }

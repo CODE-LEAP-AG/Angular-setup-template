@@ -2,6 +2,7 @@
 
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import tailwindcss from '@tailwindcss/vite';
 
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 
@@ -23,7 +24,7 @@ export default defineConfig(({ mode }) => {
           routes: [],
         },
       }),
-
+      tailwindcss(),
       nxViteTsPaths(),
     ],
     server: {

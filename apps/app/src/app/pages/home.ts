@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
-  selector: 'app-simple-page',
+  selector: 'app-home',
   imports: [TranslocoDirective],
-  template: `<p *transloco="let t">{{ t('simple-page.title') }}</p>`,
+  template: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class SimplePage {}
+class Home {}
 
-export default SimplePage;
+export default Home;

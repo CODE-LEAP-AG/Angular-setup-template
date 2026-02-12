@@ -16,7 +16,8 @@
 /yarn.lock
 
 # Environment files
-/.env
+.env
+.env.*
 
 # Angular CLI and build artefacts
 /.angular-cli.json
@@ -29,3 +30,10 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+.angular
+
+vitest.config.*.timestamp*
+
+.nx/cache
+.nx/workspace-data

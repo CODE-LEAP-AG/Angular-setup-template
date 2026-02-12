@@ -1,16 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import SimplePage from './simple-page';
+import { provideRouter } from '@angular/router';
+import NotFound from './not-found';
 import { getTranslocoTestingModule } from '@ui/testing';
-describe('SimplePage', () => {
-  let component: SimplePage;
-  let fixture: ComponentFixture<SimplePage>;
+
+describe('NotFound', () => {
+  let component: NotFound;
+  let fixture: ComponentFixture<NotFound>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SimplePage, getTranslocoTestingModule()],
+      providers: [provideRouter([])],
+      imports: [NotFound, getTranslocoTestingModule()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SimplePage);
+    fixture = TestBed.createComponent(NotFound);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
