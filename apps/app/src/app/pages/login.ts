@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpFormField, NgpLabel } from 'ng-primitives/form-field';
 import { NgpInput } from 'ng-primitives/input';
@@ -7,6 +7,7 @@ import { NgpSeparator } from 'ng-primitives/separator';
 
 @Component({
   selector: 'app-login',
+  providers: [provideTranslocoScope('login')],
   imports: [
     TranslocoDirective,
     NgpButton,

@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpSeparator } from 'ng-primitives/separator';
 
 @Component({
   selector: 'app-server-error',
   imports: [RouterLink, TranslocoDirective, NgpButton, NgpSeparator],
+  providers: [provideTranslocoScope('serverError')],
   template: `
     <ng-container *transloco="let t">
       <div
