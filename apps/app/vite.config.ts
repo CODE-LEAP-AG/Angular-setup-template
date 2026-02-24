@@ -1,26 +1,11 @@
 /// <reference types="vitest" />
 
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
 import tailwindcss from '@tailwindcss/vite';
 
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
-
-const REQUIRED_ENV_VARS = ['VITE_TOKEN_KEY', 'VITE_API_PATH'];
-
-const validateEnvPlugin = (): Plugin => ({
-  name: 'validate-env',
-  config(_, { mode }) {
-    if (mode === 'test') return;
-    const env = loadEnv(mode, process.cwd(), '');
-
-    const missing = REQUIRED_ENV_VARS.filter((key) => env[key] === undefined);
-    if (missing.length === 0) return;
-    const message = `Missing required environment variables:\n${missing.map((k) => `  - ${k}`).join('\n')}`;
-    if (mode === 'production') throw new Error(message);
-    else console.warn(`\n⚠️  ${message}\n`);
-  },
-});
+import { ValidateEnv, Schema } from '@julr/vite-plugin-validate-env';
 
 export default defineConfig(({ mode }) => {
   return {
@@ -32,7 +17,10 @@ export default defineConfig(({ mode }) => {
       target: ['es2020'],
     },
     plugins: [
-      validateEnvPlugin(),
+      ValidateEnv({
+        VITE_TOKEN_KEY: Schema.string(),
+        VITE_API_PATH: Schema.string(),
+      }),
       analog({
         ssr: false,
         static: false,
