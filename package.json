@@ -92,7 +92,7 @@
     "nx": "22.5.0",
     "postcss": "^8.4.5",
     "prettier": "~3.6.2",
-    "storybook": "10.2.8",
+    "storybook": "10.2.10",
     "supertest": "^7.1.4",
     "tailwindcss": "^4.1.18",
     "ts-node": "10.9.1",
